@@ -11,11 +11,9 @@
       --card: rgba(28, 28, 31, 0.85);
       --card-hover: rgba(38, 38, 43, 0.95);
       --pill: rgba(58, 58, 64, 0.65);
-      --pill-active: #141416;
       --border: rgba(255, 255, 255, 0.08);
       --text: #f3f3f5;
       --muted: #a1a1aa;
-      --accent: #ffffff;
     }
 
     body.black-theme {
@@ -24,7 +22,6 @@
       --card: #0c0c0d;
       --card-hover: #141416;
       --pill: #1a1a1d;
-      --pill-active: #ffffff;
       --border: rgba(255, 255, 255, 0.12);
     }
 
@@ -241,6 +238,20 @@
       font-size: 1.05rem;
       font-weight: 600;
       color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .current-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text);
     }
 
     .server-role {
@@ -322,19 +333,19 @@
         manages communities, and handles moderation across Minecraft networks and Discord servers.
       </p>
       <p>
-        Over time I have worked across <span class="highlight">13 servers</span> totaling nearly
-        <span class="highlight">80k members</span>, ranging from smaller FFA communities to
-        <span class="highlight">31k+</span> networks. Reach out anytime on
+        Over time I have worked across <span class="highlight">14 servers</span> totaling more than
+        <span class="highlight">155k members</span>, ranging from smaller FFA communities to
+        <span class="highlight">76k+</span> networks. Reach out anytime on
         <a href="#" id="bioCopy">Discord</a> to talk staff roles or collaborations.
       </p>
       <div class="divider"></div>
       <div class="stats-row">
         <div>
-          <div class="stat-value">13</div>
+          <div class="stat-value">14</div>
           <div class="stat-label">Servers</div>
         </div>
         <div>
-          <div class="stat-value">79.6k+</div>
+          <div class="stat-value">155.6k+</div>
           <div class="stat-label">Total Members</div>
         </div>
         <div>
@@ -355,6 +366,7 @@
 
     <div class="filters" id="filterContainer">
       <button class="filter-pill active" data-filter="All">All</button>
+      <button class="filter-pill" data-filter="Current">Current</button>
       <button class="filter-pill" data-filter="Owner">Co-Owner</button>
       <button class="filter-pill" data-filter="Management">Management</button>
       <button class="filter-pill" data-filter="Admin">Admin</button>
@@ -371,6 +383,7 @@
 
   <script>
     const servers = [
+      { name: "PacksMC", role: "Trial Mod", members: "76k", count: 76000, category: "Moderation", current: true },
       { name: "Frixion Prison", role: "Admin", members: "31k", count: 31000, category: "Admin" },
       { name: "Kino Server", role: "Mod", members: "12k", count: 12000, category: "Moderation" },
       { name: "Flamesentinell Campfire", role: "Helper", members: "10k", count: 10000, category: "Helper" },
@@ -395,11 +408,15 @@
     function renderServers() {
       const query = searchInput.value.toLowerCase().trim();
       const filtered = servers.filter((s) => {
-        const matchesFilter = activeFilter === "All" || s.category === activeFilter;
+        const matchesFilter =
+          activeFilter === "All" ||
+          (activeFilter === "Current" && s.current) ||
+          s.category === activeFilter;
         const matchesQuery =
           s.name.toLowerCase().includes(query) ||
           s.role.toLowerCase().includes(query) ||
-          s.category.toLowerCase().includes(query);
+          s.category.toLowerCase().includes(query) ||
+          (s.current && "current".includes(query));
         return matchesFilter && matchesQuery;
       });
 
@@ -408,7 +425,10 @@
           (s) => `
         <div class="server-card">
           <div class="server-info">
-            <div class="server-name">${s.name}</div>
+            <div class="server-name">
+              <span>${s.name}</span>
+              ${s.current ? '<span class="current-tag">Current</span>' : ""}
+            </div>
             <div class="server-role">${s.role}</div>
           </div>
           <div class="server-meta">
