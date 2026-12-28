@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>catboysuffix55 — Server Staff & Management</title>
+  <style>
+    :root {
+      --bg: #0f0f11;
+      --bg-gradient: radial-gradient(circle at top left, #2c2c30 0%, #0f0f11 55%);
+      --card: rgba(28, 28, 31, 0.85);
+      --card-hover: rgba(38, 38, 43, 0.95);
+      --pill: rgba(58, 58, 64, 0.65);
+      --pill-active: #141416;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f3f5;
+      --muted: #a1a1aa;
+      --accent: #ffffff;
+    }
+
+    body.black-theme {
+      --bg: #000000;
+      --bg-gradient: #000000;
+      --card: #0c0c0d;
+      --card-hover: #141416;
+      --pill: #1a1a1d;
+      --pill-active: #ffffff;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 18px 60px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    /* Header */
+    .header {
+      margin-bottom: 18px;
+    }
+
+    .header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .header .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-top: 2px;
+      margin-bottom: 14px;
+    }
+
+    .top-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      background: var(--pill);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .badge:hover {
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Bio Card */
+    .bio-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(14px);
+    }
+
+    .bio-card h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .bio-card p {
+      color: #d4d4d8;
+      font-size: 1.02rem;
+      line-height: 1.58;
+      margin-bottom: 14px;
+    }
+
+    .bio-card p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .bio-card .highlight {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .bio-card a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0 16px;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Search & Filters */
+    .search-box {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box::placeholder {
+      color: var(--muted);
+    }
+
+    .search-box:focus {
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-pill {
+      background: var(--pill);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--text);
+      color: #000000;
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Server Cards */
+    .server-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .server-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .server-card:hover {
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+
+    .server-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .server-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .server-role {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .server-meta {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .member-badge {
+      display: inline-block;
+      background: var(--pill);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 10px;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #ffffff;
+      color: #000000;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>catboysuffix55</h1>
+      <div class="subtitle">Server staff &amp; management</div>
+      <div class="top-badges">
+        <button class="badge" id="themeToggle" type="button">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Black</span>
+        </button>
+        <button class="badge" id="copyDiscord" type="button">
+          <span>🎮</span>
+          <span>catboysuffix55</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Bio Card -->
+    <section class="bio-card">
+      <h2>Hey, I'm catboysuffix55.</h2>
+      <p>
+        I'm a <span class="highlight">16-year-old</span> server staff member who runs teams,
+        manages communities, and handles moderation across Minecraft networks and Discord servers.
+      </p>
+      <p>
+        Over time I have worked across <span class="highlight">13 servers</span> totaling nearly
+        <span class="highlight">80k members</span>, ranging from smaller FFA communities to
+        <span class="highlight">31k+</span> networks. Reach out anytime on
+        <a href="#" id="bioCopy">Discord</a> to talk staff roles or collaborations.
+      </p>
+      <div class="divider"></div>
+      <div class="stats-row">
+        <div>
+          <div class="stat-value">13</div>
+          <div class="stat-label">Servers</div>
+        </div>
+        <div>
+          <div class="stat-value">79.6k+</div>
+          <div class="stat-label">Total Members</div>
+        </div>
+        <div>
+          <div class="stat-value">16</div>
+          <div class="stat-label">Age</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <input
+      type="text"
+      class="search-box"
+      id="searchInput"
+      placeholder="Search servers or roles..."
+      autocomplete="off"
+    />
+
+    <div class="filters" id="filterContainer">
+      <button class="filter-pill active" data-filter="All">All</button>
+      <button class="filter-pill" data-filter="Owner">Co-Owner</button>
+      <button class="filter-pill" data-filter="Management">Management</button>
+      <button class="filter-pill" data-filter="Admin">Admin</button>
+      <button class="filter-pill" data-filter="Moderation">Moderation</button>
+      <button class="filter-pill" data-filter="Helper">Helper</button>
+    </div>
+
+    <!-- Server List -->
+    <div class="server-list" id="serverList"></div>
+    <div class="empty-state" id="emptyState">No servers match your search.</div>
+  </div>
+
+  <div class="toast" id="toast">Copied username: catboysuffix55</div>
+
+  <script>
+    const servers = [
+      { name: "Frixion Prison", role: "Admin", members: "31k", count: 31000, category: "Admin" },
+      { name: "Kino Server", role: "Mod", members: "12k", count: 12000, category: "Moderation" },
+      { name: "Flamesentinell Campfire", role: "Helper", members: "10k", count: 10000, category: "Helper" },
+      { name: "Dan Lounge", role: "Manager", members: "8k", count: 8000, category: "Management" },
+      { name: "PigPvP", role: "Helper", members: "8k", count: 8000, category: "Helper" },
+      { name: "Creator Hub", role: "Jr Mod", members: "5k", count: 5000, category: "Moderation" },
+      { name: "ItzZoc1 Lounge", role: "Jr Mod", members: "2k", count: 2000, category: "Moderation" },
+      { name: "TitanFFA", role: "Sr Helper", members: "1k", count: 1000, category: "Helper" },
+      { name: "Lupi Frog Nest", role: "Helper", members: "1k", count: 1000, category: "Helper" },
+      { name: "Nafulax Server", role: "Admin", members: "700", count: 700, category: "Admin" },
+      { name: "NightmareFFA", role: "Co-Owner", members: "400", count: 400, category: "Owner" },
+      { name: "Bafana Jungle", role: "Admin", members: "400", count: 400, category: "Admin" },
+      { name: "Lqtl Lounge", role: "Helper", members: "100", count: 100, category: "Helper" }
+    ];
+
+    const serverListEl = document.getElementById("serverList");
+    const emptyStateEl = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-pill");
+    let activeFilter = "All";
+
+    function renderServers() {
+      const query = searchInput.value.toLowerCase().trim();
+      const filtered = servers.filter((s) => {
+        const matchesFilter = activeFilter === "All" || s.category === activeFilter;
+        const matchesQuery =
+          s.name.toLowerCase().includes(query) ||
+          s.role.toLowerCase().includes(query) ||
+          s.category.toLowerCase().includes(query);
+        return matchesFilter && matchesQuery;
+      });
+
+      serverListEl.innerHTML = filtered
+        .map(
+          (s) => `
+        <div class="server-card">
+          <div class="server-info">
+            <div class="server-name">${s.name}</div>
+            <div class="server-role">${s.role}</div>
+          </div>
+          <div class="server-meta">
+            <span class="member-badge">${s.members} members</span>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+
+      emptyStateEl.style.display = filtered.length === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", renderServers);
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderServers();
+      });
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("black-theme");
+      themeLabel.textContent = document.body.classList.contains("black-theme")
+        ? "Slate"
+        : "Black";
+    });
+
+    // Copy username toast
+    const toast = document.getElementById("toast");
+    function copyUsername(e) {
+      e.preventDefault();
+      navigator.clipboard.writeText("catboysuffix55").catch(() => {});
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    document.getElementById("copyDiscord").addEventListener("click", copyUsername);
+    document.getElementById("bioCopy").addEventListener("click", copyUsername);
+
+    renderServers();
+  </script>
+</body>
+</html>
